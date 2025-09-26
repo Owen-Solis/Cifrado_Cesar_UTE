@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cifrado César — Neumorfismo</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="App web para cifrar y descifrar mensajes con el cifrado de César (HTML, CSS, JS).">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Cifrado César</h1>
+      <p class="subtitle">Desplaza letras del alfabeto por un número fijo de posiciones.</p>
+    </header>
+
+    <section class="panel">
+      <div class="field">
+        <label for="message">Mensaje</label>
+        <textarea id="message" rows="4" placeholder='Ej: "HOLA MUNDO"'></textarea>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="shift">Desplazamiento</label>
+          <div class="stepper">
+            <button class="btn ghost" id="minus" aria-label="Disminuir">−</button>
+            <input id="shift" type="number" min="-25" max="25" step="1" value="4" />
+            <button class="btn ghost" id="plus" aria-label="Aumentar">+</button>
+          </div>
+          <small class="help">Rango permitido: −25 a 25 (módulo 26)</small>
+        </div>
+
+        <div class="field">
+          <label for="mode">Modo</label>
+          <div class="segmented" role="tablist" aria-label="Modo de operación">
+            <button id="mode-enc" class="segmented-item active" role="tab" aria-selected="true">Cifrar</button>
+            <button id="mode-dec" class="segmented-item" role="tab" aria-selected="false">Descifrar</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Opciones</label>
+          <label class="toggle">
+            <input id="keep-spaces" type="checkbox" checked>
+            <span>Mantener espacios y signos</span>
+          </label>
+          <label class="toggle">
+            <input id="normalize" type="checkbox" checked>
+            <span>Quitar acentos (á→a, é→e…)</span>
+          </label>
+          <label class="toggle">
+            <input id="uppercase" type="checkbox" checked>
+            <span>Salida en MAYÚSCULAS</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="run">Aplicar</button>
+        <button class="btn" id="swap">Intercambiar (salida → entrada)</button>
+        <button class="btn" id="random">Aleatorio (desplazamiento)</button>
+        <button class="btn danger" id="clear">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="output-header">
+        <h2>Resultado</h2>
+        <div class="output-actions">
+          <button class="btn ghost" id="copy">Copiar</button>
+        </div>
+      </div>
+      <pre id="result" class="result" aria-live="polite"></pre>
+      <details class="example">
+        <summary>Ejemplo rápido</summary>
+        <div class="example-box">
+          <p><strong>Entrada:</strong> HOLA MUNDO</p>
+          <p><strong>Shift:</strong> 4</p>
+          <p><strong>Salida esperada:</strong> LSPE QYRHS</p>
+          <button class="btn ghost" id="load-example">Cargar ejemplo</button>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <small>Hecho Por Owen, Jermaine y Cesar.</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
